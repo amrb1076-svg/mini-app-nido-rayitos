@@ -115,15 +115,20 @@
 <script>
   function enviar(event) {
     event.preventDefault();
+
     const nombre = document.getElementById('nombre').value;
     const telefono = document.getElementById('telefono').value;
     const servicio = document.getElementById('servicio').value;
 
     const mensaje = `Hola, soy ${nombre}. Mi celular es ${telefono}. Me interesa: ${servicio}.`;
-    document.getElementById('mensaje').innerHTML =
-      '¡Gracias! Tu consulta está lista para enviar.';
 
-    window.open('https://wa.me/?text=' + encodeURIComponent(mensaje), '_blank');
+    document.getElementById('mensaje').innerHTML =
+      '¡Gracias por comunicarte con Nido Rayitos! Te atenderemos pronto.';
+
+    window.open(
+      'https://wa.me/?text=' + encodeURIComponent(mensaje),
+      '_blank'
+    );
   }
 </script>
 
