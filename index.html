@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nido Rayitos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fff9e9;
+      color: #26345b;
+      text-align: center;
+    }
+    header {
+      background: #f5a3c7;
+      padding: 30px 15px;
+    }
+    h1 {
+      color: #26345b;
+      margin: 0;
+      font-size: 32px;
+    }
+    header p {
+      font-size: 18px;
+    }
+    main {
+      padding: 25px 15px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 450px;
+      box-shadow: 0 3px 10px #ddd;
+    }
+    button {
+      background: #26345b;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f5a3c7;
+      color: #26345b;
+    }
+    input, select {
+      width: 90%;
+      padding: 11px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    footer {
+      background: #26345b;
+      color: white;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌈 Nido Rayitos ☀️</h1>
+  <p>Jugando y aprendiendo, crecemos felices</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>¡Bienvenidos, familias!</h2>
+    <p>Los invitamos a conocer nuestro nido y descubrir un mundo de aprendizaje, cariño y diversión.</p>
+  </div>
+
+  <div class="card">
+    <h2>🎒 Matrícula 2027</h2>
+    <p>¡Tenemos las puertas abiertas para recibir a los pequeños de 1 a 5 años!</p>
+    <button onclick="document.getElementById('formulario').scrollIntoView({behavior:'smooth'})">
+      Solicitar información
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>☀️ Taller de verano 2027</h2>
+    <p>Un verano lleno de juegos, creatividad y nuevas experiencias.</p>
+  </div>
+
+  <div class="card" id="formulario">
+    <h2>📝 Déjanos tus datos</h2>
+    <form onsubmit="enviar(event)">
+      <input id="nombre" type="text" placeholder="Nombre del padre o madre" required>
+      <input id="telefono" type="tel" placeholder="Número de celular" required>
+      <select id="servicio" required>
+        <option value="">Servicio de interés</option>
+        <option>Matrícula 2027</option>
+        <option>Taller de verano 2027</option>
+        <option>Visita guiada</option>
+      </select>
+      <button type="submit">Enviar consulta</button>
+    </form>
+    <p id="mensaje"></p>
+  </div>
+</main>
+
+<footer>
+  <p>Nido Rayitos 🌈 | Lima, Perú</p>
+  <p>¡Ven a brillar con nosotros!</p>
+</footer>
+
+<script>
+  function enviar(event) {
+    event.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    const telefono = document.getElementById('telefono').value;
+    const servicio = document.getElementById('servicio').value;
+
+    const mensaje = `Hola, soy ${nombre}. Mi celular es ${telefono}. Me interesa: ${servicio}.`;
+    document.getElementById('mensaje').innerHTML =
+      '¡Gracias! Tu consulta está lista para enviar.';
+
+    window.open('https://wa.me/?text=' + encodeURIComponent(mensaje), '_blank');
+  }
+</script>
+
+</body>
+</html>
